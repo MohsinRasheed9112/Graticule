@@ -1,0 +1,24 @@
+{
+  "recall": 0.95,
+  "k": 10,
+  "runs": [1,32,128],
+  "repetitions": 5,
+  "threads": 32,
+  "rabitq_epsilon": 1.9,
+  "seed": 46017,
+  "tau_grid": [0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.925,0.95,0.975,0.99,1.0],
+  "transfer": {
+    "bge": ["msmarco","nq","bioasq","miracl-ja"],
+    "e5": ["msmarco","bioasq"],
+    "clip": ["yfcc"],
+    "random_axes": ["bioasq","miracl-ja"]
+  },
+  "validation": {
+    "ivf_nlist": [64,128,256,512,1024,2048,4096,8192,16384],
+    "hnsw_M": [16,32,48],
+    "hnsw_ef_construction": [200,400],
+    "hnsw_ef_search_max": 4096,
+    "source": "Disjoint MS MARCO train qrels IDs absent from the dev set"
+  },
+  "drift": {"append": "bioasq", "test": "bioasq", "union_normalizer": "spherical Faiss"}
+}

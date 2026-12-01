@@ -1,0 +1,17 @@
+{
+  "region": "us-east-1",
+  "namespace": "graticule",
+  "on_demand": true,
+  "instances": {
+    "x86": {"type": "m6id.32xlarge", "architecture": "x86_64", "ami": null},
+    "arm": {"type": "r7gd.16xlarge", "architecture": "arm64", "ami": null},
+    "gpu": {"type": "p4d.24xlarge", "architecture": "x86_64", "ami": null}
+  },
+  "subnet_id": null,
+  "security_group": null,
+  "instance_profile": null,
+  "results_bucket": null,
+  "root_volume_gib": 150,
+  "scratch": "/mnt/graticule",
+  "kernel": null
+}

@@ -1,0 +1,14 @@
+{
+  "M1": {"depths": [3,4]},
+  "M2": {"axes": [4,6,8,12,16], "chart_bits": 49, "recall": 0.95},
+  "M3": {"bootstrap_replicates": 200, "seed": 46021, "statistic": "SD of bootstrap quartile divided by abs(point quartile)"},
+  "M4": {"bits": 1, "correction_factors": 2, "bytes_per_factor": 4, "bge_dimension": 1024},
+  "M5": {"block_bytes": [4096,8192,16384,32768,65536,131072,262144,524288,1048576,2097152,4194304],
+    "queue_depth": 1, "size_bytes": 17179869184, "ramp_seconds": 10, "seconds": 30, "repetitions": 5,
+    "peak_fraction": 0.95, "paper_default_bytes": 262144, "seed": 46023},
+  "M6": {"percentile": 1, "requires_count_above_capacity": true},
+  "M7": {"gpus": 8, "cpu_threads": 64},
+  "M8": {"train_counts": [5000,10000,20000,40000,80000]},
+  "M9": {"text_jaccard": 0.8, "image_cosine": 0.95},
+  "M10": {"jsd_base": 2, "measure": "public atlas scan ratio at recall target"}
+}

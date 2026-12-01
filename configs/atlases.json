@@ -1,0 +1,27 @@
+{
+  "seed": 46017,
+  "tree": {"branch": 32, "depth": 3, "axes": 8, "chart_bits": 49, "learned_cuts": 2},
+  "flat": {"branch": 32768, "depth": 1, "axes": 0, "chart_bits": 0},
+  "reference_text": {"seed": 46017, "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+    "reference_count": 20000000, "max_words": 128, "minhash_permutations": 128},
+  "reference_image": {"seed": 46017, "dataset": "laion/relaion2B-en-research-safe",
+    "revision": "dbf872084b4aef8d6d7f4e0f8e255523436cf390", "reference_count": 20000000,
+    "similarity_threshold": 0.95, "sampler_seed": 46017},
+  "questions": {"model": "Qwen/Qwen2.5-7B-Instruct", "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "license": "Apache-2.0", "count": 2000000, "batch": 128, "max_new_tokens": 32,
+    "seed": 46017, "prompt": "Write one answerable search question for this passage. Output just the question. Passage: {text}"},
+  "models": {
+    "bge": {"kind": "bge", "id": "BAAI/bge-m3", "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "dimension": 1024, "batch": 256, "max_length": 8192},
+    "e5": {"kind": "e5", "id": "intfloat/e5-base", "revision": "b533fe4636f4a2507c08ddab40644d20b0006d6a",
+      "dimension": 768, "batch": 256, "max_length": 512},
+    "clip": {"kind": "clip", "id": "ViT-B-32/openai", "revision": "sha256:40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "weights_url": "https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt",
+      "weights_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "weights_path": "data/models/ViT-B-32.pt", "dimension": 512, "batch": 256}
+  },
+  "probe": {"train_collections": 40000, "axes_validation_collections": 64, "local_questions": 20000, "heldout_collections": 2000, "seed": 46019,
+    "width": 32, "expansion_cap": 6, "candidate_grid": [64,128,256,512],
+    "k_range": [1,100], "min_collection_size": 1000, "unrelated_probability": 0.1,
+    "top_mixture_count": [1,8], "second_mixture_count": [1,4], "background_max": 0.2}
+}

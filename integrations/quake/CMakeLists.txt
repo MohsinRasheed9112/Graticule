@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.26)
+project(GraticuleQuakeBridge LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(QUAKE_SOURCE "" CACHE PATH "Pinned quake checkout with its submodules")
+set(QUAKE_LIBRARY "" CACHE FILEPATH "Built Quake shared library from the pinned checkout")
+if(NOT QUAKE_SOURCE OR NOT EXISTS "${QUAKE_LIBRARY}")
+    message(FATAL_ERROR "Set QUAKE_SOURCE and QUAKE_LIBRARY")
+endif()
+find_package(Torch REQUIRED)
+find_package(OpenMP REQUIRED)
+separate_arguments(TORCH_COMPILE_FLAGS NATIVE_COMMAND "${TORCH_CXX_FLAGS}")
+add_executable(graticule_quake main.cpp ../../cpp/storage.cpp ../../cpp/numeric.cpp ../../cpp/atlas.cpp)
+target_compile_options(graticule_quake PRIVATE -ffp-contract=off -fno-fast-math ${TORCH_COMPILE_FLAGS})
+target_include_directories(graticule_quake PRIVATE ../../include
+    "${QUAKE_SOURCE}/src/cpp/include" "${QUAKE_SOURCE}/src/cpp/third_party/faiss"
+    "${QUAKE_SOURCE}/src/cpp/third_party/concurrentqueue")
+target_link_libraries(graticule_quake PRIVATE "${QUAKE_LIBRARY}" "${TORCH_LIBRARIES}" OpenMP::OpenMP_CXX)

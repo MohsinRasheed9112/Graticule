@@ -1,0 +1,14 @@
+{
+  "mode": "synthetic",
+  "cli": "build/graticule_cli",
+  "output": "results/synthetic",
+  "seed": 46017,
+  "threads": 1,
+  "capacity": 10,
+  "read_size": 262144,
+  "recall": 0.95,
+  "rabitq_epsilon": -1,
+  "runs": [1, 4, 32],
+  "k": 10,
+  "repetitions": 2
+}
