@@ -14,7 +14,6 @@ Graticule gives every vector embedded by a given model a canonical address. A pe
 | `scripts/` | Build, smoke test, production stage runner, writer and result upload |
 | `tests/` | C++ unit and crash-recovery tests, RaBitQ conformance, Python tests, backend and interchange checks |
 
-[DESIGN.md](DESIGN.md) maps the implementation to the paper. [LIMITATIONS.md](LIMITATIONS.md) lists protocol choices and known limitations. [DATA_ACCESS.md](DATA_ACCESS.md) lists every dataset and pinned dependency.
 
 ## Requirements
 
